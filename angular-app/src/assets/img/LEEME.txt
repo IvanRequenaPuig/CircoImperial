@@ -1,0 +1,3 @@
+Imagenes editables (jpg, mismo nombre):
+ show-1..6.jpg carteles | thumb-1..6.jpg miniaturas | gal-1..8.jpg galeria
+Fondos bg-*.jpg ya incluidos.

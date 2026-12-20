@@ -1,0 +1,177 @@
+@if(s.me()?.admin){
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="a-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5" rx="1.5"/><rect x="13.5" y="11" width="7.5" height="10" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/></symbol>
+<symbol id="a-mask" viewBox="0 0 24 24"><path d="M4 5c4 1.5 12 1.5 16 0v7c0 4.5-3.5 8-8 8s-8-3.5-8-8z"/><path d="M8.5 11h.01M15.5 11h.01M9 15c1.5 1.5 4.5 1.5 6 0"/></symbol>
+<symbol id="a-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></symbol>
+<symbol id="a-tent" viewBox="0 0 24 24"><path d="M12 3v3M3 20l9-14 9 14zM12 20v-6"/></symbol>
+<symbol id="a-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="a-ticket" viewBox="0 0 24 24"><path d="M4 8.5a2 2 0 0 0 0 4v2.3h16v-2.3a2 2 0 0 0 0-4V6.2H4zM9 6.2v8.6" transform="rotate(-25 12 11)"/></symbol>
+<symbol id="a-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></symbol>
+<symbol id="a-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/></symbol>
+<symbol id="a-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.500 20c.5-4 3-6 6.500-6s6 2 6.500 6"/><circle cx="17.500" cy="9" r="2.500"/><path d="M17 14c3 .2 4.500 2 5 5"/></symbol>
+<symbol id="a-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.500 20.500c1-4.500 4-6 7.500-6s6.500 1.500 7.500 6"/></symbol>
+<symbol id="a-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3.500 7l8.500 6.500L20.500 7"/></symbol>
+<symbol id="a-img" viewBox="0 0 24 24"><path d="M3.500 5h17v14h-17zM3.500 16l5-5 4 4 3-3 5 5"/><circle cx="9" cy="9" r="1.4"/></symbol>
+<symbol id="a-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M5.300 18.700l2.100-2.100M16.600 7.400l2.100-2.100"/></symbol>
+<symbol id="a-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></symbol>
+<symbol id="a-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.500v13c0 1.700 3.600 3 8 3s8-1.300 8-3v-13M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3"/></symbol>
+<symbol id="a-bell" viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0 1 12 0v6l1.500 2h-15zM10 21h4"/></symbol>
+<symbol id="a-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></symbol>
+<symbol id="a-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="a-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+<symbol id="a-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+<symbol id="a-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7"/></symbol>
+<symbol id="a-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="a-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></symbol>
+<symbol id="a-ul" viewBox="0 0 24 24"><path d="M12 16V4M7 8l5-5 5 5M4 20h16"/></symbol>
+<symbol id="a-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="a-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+<symbol id="a-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.600 5.600l12.800 12.800"/></symbol>
+<symbol id="a-euro" viewBox="0 0 24 24"><path d="M17 6.500A7 7 0 1 0 17 17.500M4 10h10M4 14h10"/></symbol>
+<symbol id="a-star" viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.200 6.600.8-4.900 4.600 1.300 6.700L12 17.400l-5.900 3.400 1.300-6.700L2.500 9.500l6.600-.8z"/></symbol>
+<symbol id="a-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></symbol>
+</defs></svg>
+<div class="ad" style="background-image:linear-gradient(#0a0206e6,#0a0206f5),url(assets/img/bg-admin.jpg)">
+<aside class="ad-side">
+ <a routerLink="/" class="ad-brand"><img src="assets/logo.png"><div><b>CIRCO IMPERIAL</b><small>Panel de administración</small></div></a>
+ <nav>@for(g of menu;track g.g){<div class="ad-g">{{g.g}}</div>@for(i of g.i;track i[0]){<a class="ad-i" [class.on]="v()==i[0]" (click)="go(i[0])"><svg class="ai"><use [attr.href]="'#a-'+i[2]"/></svg><span>{{i[1]}}</span>@if(badge(i[0])){<em>{{badge(i[0])}}</em>}</a>}}</nav>
+ <div class="ad-me"><div class="av">{{initials(s.me()!.name)}}</div><div><b>{{s.me()!.name}}</b><small>● Administrador</small></div></div>
+</aside>
+<section class="ad-main">
+ <header class="ad-top"><div class="ad-t"><h1>{{titles[v()]}}</h1><small>{{todayL}}</small></div>
+  <div class="ad-srch"><svg class="ai"><use href="#a-search"/></svg><input placeholder="Buscar en esta sección…" [ngModel]="q()" (ngModelChange)="q.set($event)"></div>
+  <div class="ad-bell"><a class="ic-btn" (click)="bell.set(!bell())"><svg class="ai"><use href="#a-bell"/></svg>@if(pending()+unread()){<em>{{pending()+unread()}}</em>}</a>
+   @if(bell()){<div class="ad-drop"><b class="g">Notificaciones</b>
+    @if(pending()){<a (click)="ts.set('pendiente');go('tickets')"><svg class="ai"><use href="#a-ticket"/></svg> {{pending()}} entradas pendientes de aceptar</a>}
+    @if(unread()){<a (click)="go('msgs')"><svg class="ai"><use href="#a-mail"/></svg> {{unread()}} mensajes sin leer</a>}
+    @if(!pending()&&!unread()){<small>Todo al día ✔</small>}</div>}</div>
+  <a routerLink="/" class="btn-o">Ver web</a><a class="btn-r" (click)="out()">Salir</a></header>
+ <div class="ad-view">
+ @switch(v()){
+
+ @case('dash'){
+  <div class="kp">@for(k of kpis();track k[2]){<div class="pn kpi"><div class="kpi-i"><svg class="ai"><use [attr.href]="'#a-'+k[0]"/></svg></div><div><h2>{{k[1]}}</h2><span>{{k[2]}}</span><small>{{k[3]}}</small></div></div>}</div>
+  <div class="g2">
+   <div class="pn"><div class="pn-h"><h3>Ingresos de los últimos 12 meses</h3><a class="btn-o sm" (click)="go('reports')">Ver informes</a></div>
+    <svg viewBox="0 0 600 210" class="chart"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c14e" stop-opacity=".55"/><stop offset="1" stop-color="#f2c14e" stop-opacity="0"/></linearGradient></defs>
+     @for(i of [0,1,2,3];track i){<line x1="40" x2="590" [attr.y1]="26+i*53" [attr.y2]="26+i*53" stroke="#f2c14e22"/>}
+     <path [attr.d]="chart().area" fill="url(#ga)"/><polyline fill="none" stroke="#f2c14e" stroke-width="3" stroke-linejoin="round" [attr.points]="chart().line"/>
+     @for(p of chart().pts;track $index;let i=$index){<circle [attr.cx]="p[0]" [attr.cy]="p[1]" r="4.5" fill="#12030a" stroke="#f2c14e" stroke-width="2"><title>{{months()[i].l}}: {{months()[i].rev.toFixed(0)}} € · {{months()[i].n}} entradas</title></circle><text [attr.x]="p[0]" y="204" text-anchor="middle" font-size="11" fill="#f5ecd7aa">{{months()[i].l}}</text>}
+     <text x="36" y="30" text-anchor="end" font-size="10" fill="#f5ecd7aa">{{chart().mx}}€</text></svg></div>
+   <div class="pn"><div class="pn-h"><h3>⭐ Destacado</h3></div>
+    @if(s.shows()[sl()]; as sh){<div class="feat"><img [src]="s.poster(sh.id)" (error)="$any($event.target).style.display='none'"><div class="feat-c"><b>{{sh.emoji}} {{sh.name}}</b><small>{{sh.audience}}</small></div><a class="sb l" (click)="slide(-1)">‹</a><a class="sb r" (click)="slide(1)">›</a></div>}</div>
+  </div>
+  <div class="g3">
+   <div class="pn"><div class="pn-h"><h3>Ingresos por espectáculo</h3></div><div class="dn"><div class="dn-c" [style.background]="'conic-gradient('+donut()+')'"><i><b>{{income().toFixed(0)}} €</b><small>total</small></i></div>
+    <div class="dn-l">@for(x of perShow();track x.sh.id){<div><i [style.background]="x.col"></i><span>{{x.sh.name}}</span><b>{{x.rev.toFixed(0)}} €</b></div>}</div></div></div>
+   <div class="pn"><div class="pn-h"><h3>Próximas funciones</h3><a class="btn-o sm" (click)="go('funcs')">Calendario</a></div>
+    @for(f of upcoming().slice(0,4);track f.id){<div class="pf"><img [src]="s.thumb(f.showId)"><div><b>{{s.showName(f.showId)}}</b><small>{{fmt(f.date)}} · {{f.time}} h · {{f.city||'Valencia'}}</small><div class="bar"><i [style.width.%]="occF(f)"></i></div></div><span class="pc">{{occF(f)}}%</span></div>}</div>
+   <div class="pn"><div class="pn-h"><h3>Últimas ventas</h3><a class="btn-o sm" (click)="go('tickets')">Ver todas</a></div>
+    @for(t of ticketsL().slice(0,5);track t.id){<div class="rv"><div class="av sm">{{initials(t.user)}}</div><div><b>{{t.user}}</b><small>{{s.showName(s.func(t.funcId)?.showId!)}}</small></div><span class="g">{{t.total.toFixed(0)}} €</span></div>}</div>
+  </div>
+  <div class="g2b">
+   <div class="pn"><div class="pn-h"><h3>Acciones rápidas</h3></div><div class="qa">
+    <a (click)="open('show')"><svg class="ai"><use href="#a-mask"/></svg>Nuevo espectáculo</a><a (click)="open('func')"><svg class="ai"><use href="#a-cal"/></svg>Crear función</a><a (click)="open('emp')"><svg class="ai"><use href="#a-team"/></svg>Añadir trabajador</a>
+    <a (click)="open('circo')"><svg class="ai"><use href="#a-tent"/></svg>Añadir circo</a><a (click)="open('city')"><svg class="ai"><use href="#a-pin"/></svg>Añadir ciudad</a><a (click)="open('promo')"><svg class="ai"><use href="#a-tag"/></svg>Crear promoción</a>
+    <a (click)="go('tickets')"><svg class="ai"><use href="#a-ticket"/></svg>Gestionar entradas</a><a (click)="go('msgs')"><svg class="ai"><use href="#a-mail"/></svg>Leer mensajes</a><a (click)="go('data')"><svg class="ai"><use href="#a-db"/></svg>Copia de seguridad</a></div></div>
+   <div class="pn"><div class="pn-h"><h3>Actividad reciente</h3><a class="btn-o sm" (click)="go('log')">Ver todo</a></div>
+    @for(a of logL().slice(0,5);track $index){<div class="act"><small>{{a.t}}</small>{{a.m}}</div>}</div>
+  </div>}
+
+ @case('shows'){
+  <div class="tb"><div class="chips">@for(c of [['all','Todos'],['on','Activos'],['off','Ocultos']];track c[0]){<a [class.on]="shf()==c[0]" (click)="shf.set(c[0])">{{c[1]}}</a>}</div><a class="btn-g" (click)="open('show')"><svg class="ai"><use href="#a-plus"/></svg>Nuevo espectáculo</a></div>
+  <div class="cards">@for(x of showsL();track x.sh.id){<div class="pn card" [class.off]="x.sh.active===false">
+   <div class="card-img"><img [src]="s.poster(x.sh.id)" (error)="$any($event.target).style.display='none'"><span class="cap">{{x.sh.emoji}} {{x.sh.name}}</span>
+    @if(x.sh.featured){<em class="tg">★ Destacado</em>}@if(x.sh.active===false){<em class="tg off">Oculto</em>}</div>
+   <div class="card-b"><h4>{{x.sh.name}}</h4><small class="g">«{{x.sh.slogan}}»</small><p>{{x.sh.desc}}</p>
+    <div class="st"><span><b>{{x.fn}}</b>funciones</span><span><b>{{x.n}}</b>entradas</span><span><b>{{x.rev.toFixed(0)}} €</b>ingresos</span><span><b>{{x.sh.duration||90}}′</b>duración</span></div>
+    <div class="acts"><a title="Editar" (click)="open('show',x.sh)"><svg class="ai"><use href="#a-edit"/></svg></a><a title="Destacar" (click)="star(x.sh)"><svg class="ai"><use href="#a-star"/></svg></a><a title="Ver funciones" (click)="fsh.set(x.sh.id);fv.set('list');go('funcs')"><svg class="ai"><use href="#a-cal"/></svg></a><a title="Mostrar / ocultar en la web" (click)="togShow(x.sh)"><svg class="ai"><use href="#a-eye"/></svg></a><a class="del" title="Eliminar" (click)="delShow(x.sh)"><svg class="ai"><use href="#a-trash"/></svg></a></div></div></div>}
+  @empty{<p class="emp">No hay espectáculos.</p>}</div>}
+
+ @case('funcs'){
+  <div class="tb"><div class="chips"><a [class.on]="fv()=='cal'" (click)="fv.set('cal')">Calendario</a><a [class.on]="fv()=='list'" (click)="fv.set('list')">Lista</a></div>
+   <select class="fc" [ngModel]="fsh()" (ngModelChange)="fsh.set(+$event)"><option [value]="0">Todos los espectáculos</option>@for(x of s.shows();track x.id){<option [value]="x.id">{{x.name}}</option>}</select>
+   <a class="btn-g" (click)="open('func')"><svg class="ai"><use href="#a-plus"/></svg>Nueva función</a></div>
+  @if(fv()=='cal'){<div class="pn"><div class="cal-hd"><a class="ic-btn" (click)="cm.set(cm()-1)">‹</a><h3>{{cal().title}}</h3><a class="ic-btn" (click)="cm.set(cm()+1)">›</a></div>
+   <div class="cg">@for(d of wd;track d){<b class="cw">{{d}}</b>}@for(c of cal().cells;track $index){<div class="cc" [class.td]="c?.today" [class.em]="!c" (click)="c&&open('func',null,{date:c.ds})">@if(c){<span class="cn">{{c.d}}</span>@for(f of c.fs;track f.id){<a class="ev" [class.x]="f.cancelled" [style.background]="pal[(f.showId-1)%6]" (click)="$event.stopPropagation();open('func',f)" [title]="s.showName(f.showId)">{{f.time}} {{s.showName(f.showId).slice(0,14)}}</a>}}</div>}</div></div>}
+  @else{<div class="pn"><table class="tbl"><tr><th>Espectáculo</th><th>Fecha</th><th>Ciudad</th><th>Precio</th><th>Ocupación</th><th>Estado</th><th></th></tr>
+   @for(f of funcsL();track f.id){<tr [class.dim]="f.cancelled"><td><div class="tcell"><img [src]="s.thumb(f.showId)"><b>{{s.showName(f.showId)}}</b></div></td><td>{{fmt(f.date,{weekday:'short',day:'numeric',month:'short'})}} · {{f.time}} h</td><td>{{f.city||'Valencia'}}</td><td>{{f.price}} €</td>
+    <td><div class="bar"><i [style.width.%]="occF(f)"></i></div><small>{{f.taken.length}}/{{total}} · {{occF(f)}} %</small></td><td><span class="bd" [class.bad]="f.cancelled">{{fstat(f)}}</span></td>
+    <td class="acts"><a title="Editar" (click)="open('func',f)"><svg class="ai"><use href="#a-edit"/></svg></a><a title="Duplicar +7 días" (click)="dup(f)"><svg class="ai"><use href="#a-copy"/></svg></a><a title="Cancelar / reactivar" (click)="togF(f)"><svg class="ai"><use href="#a-ban"/></svg></a><a class="del" title="Eliminar" (click)="del(s.funcs,f.id,'la función del '+f.date)"><svg class="ai"><use href="#a-trash"/></svg></a></td></tr>}</table></div>}}
+
+ @case('circos'){<div class="tb"><span></span><a class="btn-g" (click)="open('circo')"><svg class="ai"><use href="#a-plus"/></svg>Añadir circo</a></div>
+  <div class="cards sm">@for(c of s.circos();track c.id){@if(f(c.name+c.city)){<div class="pn card-s" [class.off]="!c.active"><div class="ico-b"><svg class="ai"><use href="#a-tent"/></svg></div><h4>{{c.name}}</h4><small>📍 {{c.city}} · {{c.capacity}} butacas</small><span class="bd" [class.bad]="!c.active">{{c.active?'Activo':'Inactivo'}}</span>
+   <div class="acts"><a (click)="open('circo',c)"><svg class="ai"><use href="#a-edit"/></svg></a><a (click)="togCirco(c)"><svg class="ai"><use href="#a-ban"/></svg></a><a class="del" (click)="del(s.circos,c.id,'el circo '+c.name)"><svg class="ai"><use href="#a-trash"/></svg></a></div></div>}}</div>}
+
+ @case('cities'){<div class="tb"><span></span><a class="btn-g" (click)="open('city')"><svg class="ai"><use href="#a-plus"/></svg>Añadir ciudad</a></div>
+  <div class="cards sm">@for(c of s.cities();track c.id){@if(f(c.name+(c.region||''))){<div class="pn card-s"><div class="ico-b"><svg class="ai"><use href="#a-pin"/></svg></div><h4>{{c.name}}</h4><small>{{c.region}}</small><div class="st"><span><b>{{cityStats(c.name)[0]}}</b>circos</span><span><b>{{cityStats(c.name)[1]}}</b>funciones</span></div>
+   <div class="acts"><a (click)="open('city',c)"><svg class="ai"><use href="#a-edit"/></svg></a><a class="del" (click)="del(s.cities,c.id,'la ciudad '+c.name)"><svg class="ai"><use href="#a-trash"/></svg></a></div></div>}}</div>}
+
+ @case('tickets'){
+  <div class="tb"><div class="chips">@for(c of [['all','Todas'],['pendiente','Pendientes'],['aceptada','Aceptadas'],['cancelada','Canceladas']];track c[0]){<a [class.on]="ts()==c[0]" (click)="ts.set(c[0])">{{c[1]}} <em>{{cnt(c[0])}}</em></a>}</div>
+   <div class="d-flex gap-2"><a class="btn-o" (click)="csvT()"><svg class="ai"><use href="#a-dl"/></svg>Exportar CSV</a>@if(pending()){<a class="btn-g" (click)="acceptAll()"><svg class="ai"><use href="#a-check"/></svg>Aceptar pendientes</a>}</div></div>
+  <div class="pn"><table class="tbl"><tr><th>Código</th><th>Cliente</th><th>Espectáculo</th><th>Butacas</th><th>Total</th><th>Compra</th><th>Estado</th><th></th></tr>
+   @for(t of ticketsL();track t.id){<tr><td><b class="g">CI-{{t.id}}</b></td><td>{{t.user}}</td><td><div class="tcell"><img [src]="s.thumb(s.func(t.funcId)?.showId!)"><span><b>{{s.showName(s.func(t.funcId)?.showId!)}}</b><small>{{fmt(s.func(t.funcId)?.date!)}} · {{s.func(t.funcId)?.time}} h</small></span></div></td><td>{{t.seats.length}} <small>({{t.seats.slice(0,3).join(', ')}}{{t.seats.length>3?'…':''}})</small></td><td><b>{{t.total.toFixed(2)}} €</b></td><td>{{fmt(t.date||'')}}</td>
+    <td><span class="bd" [class.ok]="t.status=='aceptada'" [class.bad]="t.status=='cancelada'">{{t.status}}</span></td>
+    <td class="acts"><a title="Ver" (click)="detail.set(t)"><svg class="ai"><use href="#a-eye"/></svg></a>@if(t.status!='aceptada'){<a class="okb" title="Aceptar" (click)="setT(t.id,'aceptada')"><svg class="ai"><use href="#a-check"/></svg></a>}@if(t.status!='cancelada'){<a title="Quitar" (click)="reject(t)"><svg class="ai"><use href="#a-ban"/></svg></a>}<a class="del" title="Borrar" (click)="delT(t)"><svg class="ai"><use href="#a-trash"/></svg></a></td></tr>}
+   @empty{<tr><td colspan="8" class="emp">No hay entradas con este filtro.</td></tr>}</table></div>}
+
+ @case('promos'){<div class="tb"><span></span><a class="btn-g" (click)="open('promo')"><svg class="ai"><use href="#a-plus"/></svg>Nueva promoción</a></div>
+  <div class="cards sm">@for(p of s.promos();track p.id){@if(f(p.code)){<div class="pn card-s promo" [class.off]="!p.active"><div class="pct">-{{p.pct}}%</div><h4>{{p.code}}</h4><small>{{p.uses}} usos · {{p.active?'Activo':'Pausado'}}</small>
+   <div class="acts"><a (click)="open('promo',p)"><svg class="ai"><use href="#a-edit"/></svg></a><a (click)="togP(p)"><svg class="ai"><use href="#a-ban"/></svg></a><a class="del" (click)="del(s.promos,p.id,'el código '+p.code)"><svg class="ai"><use href="#a-trash"/></svg></a></div></div>}}</div>}
+
+ @case('reports'){
+  <div class="kp"><div class="pn kpi"><div><h2>{{income().toFixed(0)}} €</h2><span>Ingresos</span></div></div><div class="pn kpi"><div><h2>{{sold()}}</h2><span>Entradas vendidas</span></div></div><div class="pn kpi"><div><h2>{{sold()?(income()/sold()).toFixed(1):0}} €</h2><span>Precio medio</span></div></div><div class="pn kpi"><div><h2>{{occ()}} %</h2><span>Ocupación media</span></div></div></div>
+  <div class="g2b"><div class="pn"><div class="pn-h"><h3>Entradas por mes</h3></div><div class="bars">@for(m of months();track $index){<div><i [style.height.%]="m.n*100/maxN()">{{m.n||''}}</i><small>{{m.l}}</small></div>}</div></div>
+   <div class="pn"><div class="pn-h"><h3>Mejores clientes</h3></div>@for(c of topClients();track c[0]){<div class="rv"><div class="av sm">{{initials(c[0])}}</div><b>{{c[0]}}</b><span class="g">{{(+c[1]).toFixed(0)}} €</span></div>}@empty{<p class="emp">Sin ventas todavía.</p>}</div></div>
+  <div class="pn"><div class="pn-h"><h3>Rendimiento por espectáculo</h3><a class="btn-o sm" (click)="csvR()"><svg class="ai"><use href="#a-dl"/></svg>CSV</a></div>
+   @for(x of perShow();track x.sh.id){<div class="hb"><img [src]="s.thumb(x.sh.id)"><span>{{x.sh.name}}</span><div class="bar lg"><i [style.width.%]="x.rev*100/maxRev()" [style.background]="x.col"></i></div><b>{{x.rev.toFixed(0)}} €</b><small>{{x.n}} ent.</small></div>}</div>}
+
+ @case('workers'){
+  <div class="tb"><div class="chips">@for(c of [['all','Todos'],['on','Activos'],['off','Inactivos']];track c[0]){<a [class.on]="wf()==c[0]" (click)="wf.set(c[0])">{{c[1]}}</a>}</div><span class="g">Nómina mensual: <b>{{payroll()}} €</b></span><a class="btn-g" (click)="open('emp')"><svg class="ai"><use href="#a-plus"/></svg>Añadir trabajador</a></div>
+  <div class="cards sm">@for(e of workersL();track e.id){<div class="pn card-s" [class.off]="e.active===false"><div class="av big">{{initials(e.name)}}</div><h4>{{e.name}}</h4><small class="g">{{e.role}}</small><small>📞 {{e.phone||'—'}}</small><small>✉ {{e.email||'—'}}</small><small>Alta: {{fmt(e.start||'',{day:'numeric',month:'short',year:'numeric'})}}</small><b>{{e.salary}} € / mes</b>
+   <div class="acts"><a (click)="open('emp',e)"><svg class="ai"><use href="#a-edit"/></svg></a><a (click)="togEmp(e)"><svg class="ai"><use href="#a-ban"/></svg></a><a class="del" (click)="del(s.emps,e.id,'a '+e.name)"><svg class="ai"><use href="#a-trash"/></svg></a></div></div>}</div>}
+
+ @case('users'){<div class="pn"><table class="tbl"><tr><th>Usuario</th><th>Nombre</th><th>Email</th><th>Entradas</th><th>Rol</th><th></th></tr>
+  @for(u of usersL();track u.user){<tr><td><div class="tcell"><div class="av sm">{{initials(u.name)}}</div><b>{{u.user}}</b></div></td><td>{{u.name}}</td><td>{{u.email}}</td><td>{{tcount(u.user)}}</td><td><span class="bd" [class.ok]="u.admin">{{u.admin?'Administrador':'Cliente'}}</span></td>
+   <td class="acts">@if(u.user!='circo'){<a title="Cambiar rol" (click)="togU(u)"><svg class="ai"><use href="#a-user"/></svg></a><a title="Restablecer contraseña (1234)" (click)="resetU(u)"><svg class="ai"><use href="#a-key"/></svg></a><a class="del" title="Eliminar" (click)="delU(u)"><svg class="ai"><use href="#a-trash"/></svg></a>}</td></tr>}</table></div>}
+
+ @case('msgs'){<div class="inbox"><div class="pn il">@for(m of msgsL();track m.id){<a class="im" [class.un]="!m.read" [class.on]="selMsg()==m.id" (click)="openMsg(m)"><b>{{m.name}}</b><small>{{m.subject}} · {{fmt(m.date)}}</small><span>{{m.msg.slice(0,60)}}…</span></a>}@empty{<p class="emp">Sin mensajes.</p>}</div>
+  <div class="pn ir">@if(curMsg(); as m){<h3>{{m.subject}}</h3><p class="g">{{m.name}} · {{m.email}} · {{fmt(m.date,{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})}}</p><p class="mb">{{m.msg}}</p>
+   <div class="d-flex gap-2"><a class="btn-g" [href]="'mailto:'+m.email+'?subject=Re: '+m.subject">Responder por email</a><a class="btn-o" (click)="unreadMsg(m)">Marcar como no leído</a><a class="btn-r" (click)="delM(m)">Eliminar</a></div>}@else{<p class="emp">Selecciona un mensaje para leerlo.</p>}</div></div>}
+
+ @case('gallery'){<p class="hint">Sube tus fotos: se guardan en el navegador y aparecen en la Galería de la web (se amplían al hacer clic).</p>
+  <div class="cards sm">@for(n of [1,2,3,4,5,6,7,8];track n){<div class="pn card-s"><div class="gimg"><img [src]="s.gal(n)"></div><small>Foto {{n}}</small><div class="acts"><label class="ic-btn" title="Subir foto"><svg class="ai"><use href="#a-ul"/></svg><input type="file" accept="image/*" hidden (change)="galPick($event,n)"></label><a (click)="resetGal(n)" title="Restaurar"><svg class="ai"><use href="#a-x"/></svg></a></div></div>}</div>}
+
+ @case('config'){<div class="g2b"><div class="pn"><div class="pn-h"><h3>Datos de la empresa</h3></div>@for(k of cfgKeys;track k[0]){<label class="fl">{{k[1]}}</label><input class="fc" [value]="s.config()[k[0]]" (input)="setCfg(k[0],$event)">}<small class="hint">Se muestran en Contacto y el bot de WhatsApp usa este teléfono.</small></div>
+  <div class="pn"><div class="pn-h"><h3>Precios y tarifas</h3></div><label class="fl">Suplemento zona Premium (€)</label><input class="fc" type="number" [value]="s.settings().prem" (input)="setSet('prem',$event)"><label class="fl">Suplemento zona Preferente (€)</label><input class="fc" type="number" [value]="s.settings().pref" (input)="setSet('pref',$event)"><label class="fl">Gastos de gestión por entrada (€)</label><input class="fc" type="number" step="0.1" [value]="s.settings().fee" (input)="setSet('fee',$event)"><small class="hint">Se aplican a toda la web al instante.</small></div></div>}
+
+ @case('log'){<div class="pn"><div class="pn-h"><h3>Historial</h3><a class="btn-r sm" (click)="vaciar()">Vaciar</a></div>@for(a of logL();track $index){<div class="act"><small>{{a.t}}</small>{{a.m}}</div>}@empty{<p class="emp">Sin actividad.</p>}</div>}
+
+ @case('data'){<div class="g3"><div class="pn dt"><svg class="ai big"><use href="#a-dl"/></svg><h3>Exportar copia</h3><p>Descarga todos tus datos (espectáculos, funciones, entradas, usuarios…) en un archivo JSON.</p><a class="btn-g" (click)="backup()">Descargar copia</a></div>
+  <div class="pn dt"><svg class="ai big"><use href="#a-ul"/></svg><h3>Restaurar copia</h3><p>Carga un archivo exportado antes. Sustituye los datos actuales.</p><label class="btn-o">Elegir archivo<input type="file" accept=".json" hidden (change)="restore($event)"></label></div>
+  <div class="pn dt"><svg class="ai big"><use href="#a-db"/></svg><h3>Datos de demostración</h3><p>Ocupas {{usage()}} KB de almacenamiento del navegador. Restablecer borra todo y recarga los datos de ejemplo.</p><a class="btn-r" (click)="resetAll()">Restablecer</a></div></div>}
+ }
+ </div>
+</section></div>
+
+@if(modal()){<div class="md" (click)="modal.set('')"><div class="md-b" (click)="$event.stopPropagation()"><a class="md-x" (click)="modal.set('')"><svg class="ai"><use href="#a-x"/></svg></a>
+ @switch(modal()){
+ @case('show'){<h3>{{ed.id?'Editar':'Nuevo'}} espectáculo</h3><div class="mf"><div class="mimg"><img [src]="ed.img||(ed.id?s.poster(ed.id):'')" (error)="$any($event.target).style.display='none'"><label class="btn-o">Subir cartel<input type="file" accept="image/*" hidden (change)="setImg($event)"></label>@if(ed.img){<a class="hint" (click)="ed.img=''">Quitar imagen</a>}</div>
+  <div class="mfs"><label class="fl">Nombre</label><input class="fc" [(ngModel)]="ed.name"><label class="fl">Eslogan</label><input class="fc" [(ngModel)]="ed.slogan"><div class="r2"><div><label class="fl">Público</label><input class="fc" [(ngModel)]="ed.audience"></div><div><label class="fl">Duración (min)</label><input class="fc" type="number" [(ngModel)]="ed.duration"></div></div><label class="fl">Descripción</label><textarea class="fc" rows="3" [(ngModel)]="ed.desc"></textarea>
+  <div class="r2"><div><label class="fl">Emoji</label><input class="fc" [(ngModel)]="ed.emoji"></div><div class="sws"><label><input type="checkbox" [(ngModel)]="ed.active"> Visible en la web</label><label><input type="checkbox" [(ngModel)]="ed.featured"> Destacado</label></div></div></div></div>}
+ @case('func'){<h3>{{ed.id?'Editar':'Nueva'}} función</h3><label class="fl">Espectáculo</label><select class="fc" [(ngModel)]="ed.showId">@for(x of s.shows();track x.id){<option [value]="x.id">{{x.name}}</option>}</select><div class="r2"><div><label class="fl">Fecha</label><input class="fc" type="date" [(ngModel)]="ed.date"></div><div><label class="fl">Hora</label><input class="fc" type="time" [(ngModel)]="ed.time"></div></div><div class="r2"><div><label class="fl">Precio base (€)</label><input class="fc" type="number" [(ngModel)]="ed.price"></div><div><label class="fl">Ciudad</label><select class="fc" [(ngModel)]="ed.city">@for(c of s.cities();track c.id){<option>{{c.name}}</option>}</select></div></div>}
+ @case('emp'){<h3>{{ed.id?'Editar':'Nuevo'}} trabajador</h3><label class="fl">Nombre</label><input class="fc" [(ngModel)]="ed.name"><label class="fl">Puesto</label><input class="fc" [(ngModel)]="ed.role"><div class="r2"><div><label class="fl">Teléfono</label><input class="fc" [(ngModel)]="ed.phone"></div><div><label class="fl">Email</label><input class="fc" [(ngModel)]="ed.email"></div></div><div class="r2"><div><label class="fl">Sueldo (€/mes)</label><input class="fc" type="number" [(ngModel)]="ed.salary"></div><div><label class="fl">Fecha de alta</label><input class="fc" type="date" [(ngModel)]="ed.start"></div></div><div class="sws"><label><input type="checkbox" [(ngModel)]="ed.active"> En plantilla</label></div>}
+ @case('circo'){<h3>{{ed.id?'Editar':'Nuevo'}} circo</h3><label class="fl">Nombre</label><input class="fc" [(ngModel)]="ed.name"><div class="r2"><div><label class="fl">Ciudad</label><select class="fc" [(ngModel)]="ed.city">@for(c of s.cities();track c.id){<option>{{c.name}}</option>}</select></div><div><label class="fl">Aforo</label><input class="fc" type="number" [(ngModel)]="ed.capacity"></div></div><div class="sws"><label><input type="checkbox" [(ngModel)]="ed.active"> Activo</label></div>}
+ @case('city'){<h3>{{ed.id?'Editar':'Nueva'}} ciudad</h3><label class="fl">Ciudad</label><input class="fc" [(ngModel)]="ed.name"><label class="fl">Comunidad / región</label><input class="fc" [(ngModel)]="ed.region">}
+ @case('promo'){<h3>{{ed.id?'Editar':'Nueva'}} promoción</h3><label class="fl">Código</label><input class="fc" [(ngModel)]="ed.code"><label class="fl">Descuento (%)</label><input class="fc" type="number" [(ngModel)]="ed.pct"><div class="sws"><label><input type="checkbox" [(ngModel)]="ed.active"> Activo</label></div>}
+ }
+ <div class="md-f"><a class="btn-o" (click)="modal.set('')">Cancelar</a><a class="btn-g" (click)="save()">Guardar</a></div></div></div>}
+
+@if(detail(); as t){<div class="md" (click)="detail.set(null)"><div class="md-b" (click)="$event.stopPropagation()"><a class="md-x" (click)="detail.set(null)"><svg class="ai"><use href="#a-x"/></svg></a><h3>Entrada CI-{{t.id}}</h3>
+ <div class="by-ticket"><div class="tl"><small>CIRCO IMPERIAL</small><b>{{s.showName(s.func(t.funcId)?.showId!)}}</b><span>📅 {{s.func(t.funcId)?.date}} · {{s.func(t.funcId)?.time}} h</span><span>💺 {{t.seats.join(', ')}}</span><span>👤 {{t.user}} · {{t.total.toFixed(2)}} €</span></div>
+ <svg viewBox="0 0 21 21" class="tq"><rect width="21" height="21" fill="#fff"/>@for(p of qr('CI'+t.id);track $index){<rect [attr.x]="p[0]" [attr.y]="p[1]" width="1" height="1"/>}<g fill="none" stroke="#000" stroke-width="1"><rect x=".5" y=".5" width="6" height="6"/><rect x="14.5" y=".5" width="6" height="6"/><rect x=".5" y="14.5" width="6" height="6"/></g></svg></div>
+ <div class="md-f"><a class="btn-g" (click)="setT(t.id,'aceptada');detail.set(null)">Aceptar</a><a class="btn-r" (click)="detail.set(null);reject(t)">Quitar</a></div></div></div>}
+@if(cf(); as c){<div class="md hi" (click)="cf.set(null)"><div class="md-b sm" (click)="$event.stopPropagation()"><h3>Confirmar</h3><p>{{c.msg}}</p><div class="md-f"><a class="btn-o" (click)="cf.set(null)">Cancelar</a><a class="btn-r" (click)="yes()">Sí, continuar</a></div></div></div>}
+@if(toast()){<div class="toast">{{toast()}}</div>}
+}@else{<div class="container py-5 mt-5"><h3>Acceso restringido. Inicia sesión como administrador (icono 👤 del menú).</h3></div>}

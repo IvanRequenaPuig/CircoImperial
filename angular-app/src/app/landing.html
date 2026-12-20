@@ -1,0 +1,81 @@
+<section id="inicio" class="frame" style="aspect-ratio:1376/768;background-image:url(assets/img/bg-principal.jpg)">
+ <img class="a" src="assets/logo.png" style="left:33.5%;top:8%;width:33%">
+ <div class="a ctr" style="left:15%;width:70%;top:65.5%"><div class="hero-t">DONDE LA FANTASÍA ES REAL</div><div class="hero-s">Un espectáculo inolvidable para toda la familia</div></div>
+ <div class="a ctr" style="left:15%;width:70%;top:79.5%"><a class="bt red" routerLink="/" fragment="espectaculos">🎟️ DESCUBRIR ESPECTÁCULOS</a><a class="bt blue" routerLink="/" fragment="calendario">📅 VER CALENDARIO</a></div>
+</section>
+
+<section id="espectaculos" class="frame" style="aspect-ratio:1672/941;background-image:url(assets/img/bg-espectaculos.jpg)">
+ @for(sh of s.liveShows().slice(0,2);track sh.id;let i=$index){
+  <a class="a poster" [routerLink]="['/entradas',sh.id]" [style.left]="i?'50.8%':'6.4%'" style="top:30.5%;width:42.8%;height:37.2%"><div class="cap">{{sh.emoji}} {{sh.name}}<br><small>«{{sh.slogan}}»</small></div><img [src]="s.poster(sh.id)" (error)="hide($event)"></a>}
+ @for(sh of s.liveShows().slice(2,6);track sh.id;let i=$index){
+  <a class="a poster" [routerLink]="['/entradas',sh.id]" [style.left]="sl[i]" style="top:74.1%;width:21.1%;height:21.5%"><div class="cap">{{sh.emoji}} {{sh.name}}</div><img [src]="s.poster(sh.id)" (error)="hide($event)"></a>}
+</section>
+
+<section id="calendario" class="frame" style="aspect-ratio:1344/756;background-image:url(assets/img/bg-calendario.jpg)">
+ <div class="a calbox" style="left:7.3%;top:40.7%;width:28.8%;height:42.5%">
+  <div class="cal-h"><button (click)="m.set(m()-1)">‹</button><b>{{calA().title}}</b><button (click)="m.set(m()+1)">›</button></div>
+  <div class="cal-w">@for(d of wd;track d){<span>{{d}}</span>}</div>
+  <div class="cal-d">@for(c of calA().cells;track $index){<span class="dd" [class.has]="c?.has" [class.to]="c?.today">{{c?.d}}</span>}</div></div>
+ @for(f of next();track f.id;let i=$index){
+  <div class="a rowf" [style.top]="rt[i]" style="left:38%;width:47.7%;height:13.5%">
+   <img class="th" [src]="s.thumb(f.showId)" (error)="hide($event)">
+   <div class="tx"><b>{{s.showName(f.showId)}}</b><span>👥 {{aud(f.showId)}}</span><span>📅 {{fmt(f.date)}} · {{f.time}} h</span><span>📍 Valencia</span></div>
+   <a class="buy" [routerLink]="['/entradas',f.showId]">COMPRAR<br>ENTRADAS</a></div>}
+ <div class="a ban" style="left:37.8%;top:87.5%;width:26.5%;height:9%"><div class="b1">¡No te quedes sin tu entrada!</div><div class="b2">Vive la magia de Circo Imperial en directo</div></div>
+</section>
+
+<section id="entradas" class="frame" style="aspect-ratio:1344/756;background-image:url(assets/img/bg-entradas.jpg)">
+ @for(st of stp;track st[0];let i=$index){<span class="a stp" [class.on]="stage()>=i+1" [attr.data-n]="i+1" [style.left]="st[1]+'%'" style="top:41.2%">{{st[0]}}</span>}
+ @for(id of opts;track id;let i=$index){
+  <a class="a opt" [class.sel]="selShow()==id" (click)="pickShow(id)" [style.top]="ot[i]" style="left:6.6%;width:26.2%;height:12.6%"><i class="dot" [class.on]="selShow()==id"></i><img [src]="s.poster(id)" (error)="hide($event)"></a>}
+ <div class="a calbox" style="left:34.1%;top:47.3%;width:21%;height:37.9%">
+  <div class="cal-h"><button (click)="m2.set(m2()-1)">‹</button><b>{{calB().title}}</b><button (click)="m2.set(m2()+1)">›</button></div>
+  <div class="cal-w">@for(d of wd;track d){<span>{{d}}</span>}</div>
+  <div class="cal-d">@for(c of calB().cells;track $index){<span class="dd" [class.has]="c?.has" [class.sel]="c&&sd()==c.ds" (click)="c?.has&&pickDay(c.ds)">{{c?.d}}</span>}</div></div>
+ <div class="a calbox" style="left:55.8%;top:47.3%;width:23%;height:37.9%">
+  <div class="cal-h" style="justify-content:center;text-transform:uppercase"><b>Selecciona tus asientos</b></div>
+  <svg viewBox="0 0 520 296" style="width:100%;flex:1;min-height:0"><path d="M168 44a92 46 0 0 0 184 0z" fill="url(#stg)" stroke="#f2c14e" stroke-width="2.5"/><text x="260" y="70" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" letter-spacing="1" font-family="Cinzel,serif">ESCENARIO</text>
+   @for(c of seats;track c.id){<circle class="seat" [attr.cx]="c.x" [attr.cy]="c.y" r="6.8" [attr.fill]="fill(c)" [attr.stroke]="sel().includes(c.id)?'#fff':'none'" stroke-width="2.5" (click)="toggle(c.id)"><title>Butaca {{c.id}}</title></circle>}
+   @if(!fn()){<rect x="120" y="140" width="280" height="44" rx="10" fill="#000c" stroke="#f2c14e" stroke-width="1.5"/><text x="260" y="170" text-anchor="middle" fill="#f6dc9a" font-size="21">{{selShow()?'Elige una fecha':'Elige un espectáculo'}}</text>}</svg>
+  <div class="ctr leg"><span style="color:#e11d2a">●</span> Premium &nbsp;<span style="color:#f2b01e">●</span> Preferente &nbsp;<span style="color:#1c6fe0">●</span> General</div>
+  <div class="tot"><span>@if(sel().length){ {{sel().length}} butaca(s) · <b>{{total().toFixed(2)}} €</b>}</span><a class="zbtn" (click)="zoomMap.set(true)">⤢ Ampliar mapa</a></div></div>
+ <div class="a ben" style="top:49%">Espectáculo<br>de primer nivel</div><div class="a ben" style="top:57.2%">Compra segura</div><div class="a ben" style="top:65.2%">Entradas<br>instantáneas</div>
+ <a class="a gobuy" (click)="go()" style="left:79.7%;top:75.1%;width:15.5%;height:9.8%"><span>COMPRAR<br><small>ENTRADAS AHORA</small></span></a>
+ <div class="a ban" style="left:34%;top:87.5%;width:27.5%;height:9%"><div class="b1">¡No te quedes sin tu entrada!</div><div class="b2">La magia de Circo Imperial te espera</div></div>
+</section>
+
+<section id="galeria" class="frame" style="aspect-ratio:1344/756;background-image:url(assets/img/bg-galeria.jpg)">
+ @for(p of pills;track p[0]){<a class="a pill" [class.on]="cat()==p[0]" (click)="cat.set(''+p[0])" [style.left]="p[2]+'%'" [style.width]="p[3]+'%'" style="top:36%;height:5.8%">{{p[1]}}</a>}
+ @for(t of tiles;track $index;let i=$index){<div class="a gt" [class.dim]="cat()!='all'&&cat()!=t[4]" (click)="zoom.set(i+1)" [style.left]="t[0]+'%'" [style.top]="t[1]+'%'" [style.width]="t[2]+'%'" [style.height]="t[3]+'%'"><img [src]="s.gal((i+1))" (error)="hide($event)"></div>}
+ <div class="a ban" style="left:36%;top:89%;width:30%;height:6.5%"><div class="b2">Un espectáculo inolvidable en imágenes</div></div>
+</section>
+@if(zoom()){<div class="lb" (click)="zoom.set(0)"><img [src]="s.gal(zoom())"><span>✕</span></div>}
+
+<section id="nosotros" class="frame" style="aspect-ratio:1344/756;background-image:url(assets/img/bg-nosotros.jpg)">
+ <div class="a nbox" style="left:4.7%;top:34.8%;width:34.7%;height:37%"><h3>El Circo Imperial</h3>
+  <p>Bienvenidos al mundo de <b class="g">Circo Imperial</b>, un espectáculo donde la magia, la emoción y el arte se unen para crear experiencias inolvidables.</p>
+  <p>Con una tradición que vive en cada función, nuestro circo combina la esencia del <span class="g">circo clásico</span> con un toque moderno, ofreciendo espectáculos para toda la familia, llenos de alegría, misterio y asombro.</p>
+  <p class="g it">Porque en Circo Imperial, la fantasía es real.</p></div>
+ @for(v of vals;track v[0]){<div class="a ctr val" [style.left]="(+v[2]-7.5)+'%'" style="top:82.3%;width:15%"><b>{{v[0]}}</b><br><small>{{v[1]}}</small></div>}
+</section>
+
+<section id="contacto" class="frame" style="aspect-ratio:1344/756;background-image:url(assets/img/bg-contacto.jpg)">
+ <div class="a ci" style="left:12.9%;top:46.2%"><b>Teléfono</b><br>{{s.config().phone}}<br><small>Lunes a Domingo · 9:00 - 22:00</small></div>
+ <div class="a ci" style="left:12.9%;top:54.4%"><b>Correo electrónico</b><br>{{s.config().email}}</div>
+ <div class="a ci" style="left:12.9%;top:61.4%"><b>Nuestra ubicación</b><br><small>Recinto Circo Imperial<br>{{s.config().address}}</small></div>
+ @for(x of so;track x[0]){<a class="a so" [href]="x[2]" target="_blank" [style.left]="x[1]+'%'" style="top:76%;width:2.6%"><svg class="ic"><use [attr.href]="'#i-'+x[0]"/></svg></a>}
+ <input class="a fi" placeholder="Nombre completo *" [(ngModel)]="f.name" style="left:33%;top:53.8%;width:16%;height:5.1%">
+ <input class="a fi" placeholder="Correo electrónico *" [(ngModel)]="f.email" style="left:50%;top:53.8%;width:16.1%;height:5.1%">
+ <select class="a fi" [(ngModel)]="f.subject" style="left:33%;top:60.7%;width:33.1%;height:5%"><option value="">Asunto *</option><option>Entradas</option><option>Grupos y colegios</option><option>Contratación de artistas</option><option>Otro</option></select>
+ <textarea class="a fi" placeholder="Tu mensaje *" [(ngModel)]="f.msg" style="left:33%;top:67.4%;width:33.1%;height:11.2%"></textarea>
+ <a class="a send" (click)="send()" style="left:39.2%;top:80.8%;width:20.5%;height:7.1%">ENVIAR MENSAJE</a>
+ @if(sent()){<div class="a ctr g" style="left:33%;width:33%;top:90%;font-weight:700">✅ ¡Mensaje enviado! Te responderemos lo antes posible.</div>}
+</section>
+
+@if(zoomMap()){<div class="mp" (click)="zoomMap.set(false)"><div class="mp-box" (click)="$event.stopPropagation()">
+ <a class="mp-x" (click)="zoomMap.set(false)">✕</a><h3>🎭 Mapa de butacas</h3>
+ <p class="mp-sub">@if(fn(); as f){ {{s.showName(f.showId)}} · {{f.date}} · {{f.time}} h }@else{Elige espectáculo y fecha para poder seleccionar butacas}</p>
+ <svg viewBox="0 0 520 296" class="mp-svg"><path d="M168 44a92 46 0 0 0 184 0z" fill="url(#stg)" stroke="#f2c14e" stroke-width="2.5"/><text x="260" y="70" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" letter-spacing="1" font-family="Cinzel,serif">ESCENARIO</text>
+  @for(c of seats;track c.id){<circle class="seat" [attr.cx]="c.x" [attr.cy]="c.y" r="7" [attr.fill]="fill(c)" [attr.stroke]="sel().includes(c.id)?'#fff':'none'" stroke-width="2.5" (click)="toggle(c.id)"><title>Butaca {{c.id}}</title></circle>}</svg>
+ <div class="by-leg"><span><i style="background:#e11d2a"></i>Premium@if(fn()){ · {{fn()!.price+s.pr().prem}} €}</span><span><i style="background:#f2b01e"></i>Preferente@if(fn()){ · {{fn()!.price+s.pr().pref}} €}</span><span><i style="background:#1c6fe0"></i>General@if(fn()){ · {{fn()!.price}} €}</span><span><i style="background:#2ecc71"></i>Tu selección</span><span><i style="background:#4a4a4a"></i>Ocupada</span></div>
+ <div class="mp-foot"><span>@if(sel().length){ {{sel().length}} butaca(s) · <b class="g">{{total().toFixed(2)}} €</b>}@else{Pulsa sobre las butacas libres}</span><button class="by-pay" [disabled]="!sel().length" (click)="zoomMap.set(false);go()">Continuar a la compra</button></div></div></div>}

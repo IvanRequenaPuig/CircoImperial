@@ -1,0 +1,21 @@
+<div class="au" style="background-image:linear-gradient(#0a0206c0,#0a0206ee),url(assets/img/bg-principal.jpg)">
+ <a routerLink="/" class="au-back">← Volver a la web</a>
+ <div class="au-card">
+  <img src="assets/logo.png" class="au-logo">
+  <div class="au-tabs"><a [class.on]="!reg()" (click)="mode(false)">Iniciar sesión</a><a [class.on]="reg()" (click)="mode(true)">Registrarse</a></div>
+  <h2>{{reg()?'Crea tu cuenta':'Bienvenido de nuevo'}}</h2>
+  <p class="it">{{reg()?'Únete a la magia de Circo Imperial':'Accede para ver y comprar tus entradas'}}</p>
+  @if(reg()){
+   <div class="au-f"><svg class="ic"><use href="#i-user"/></svg><input placeholder="Nombre completo" [(ngModel)]="f.name"></div>
+   <div class="au-f"><svg class="ic"><use href="#i-contacto"/></svg><input type="email" placeholder="Correo electrónico" [(ngModel)]="f.email"></div>}
+  <div class="au-f"><svg class="ic"><use href="#i-user"/></svg><input placeholder="Usuario" [(ngModel)]="f.user" (keyup.enter)="go()"></div>
+  <div class="au-f"><svg class="ic"><use href="#i-lock"/></svg><input [type]="show()?'text':'password'" placeholder="Contraseña" [(ngModel)]="f.pass" (keyup.enter)="go()"><a class="au-eye" (click)="show.set(!show())">{{show()?'🙈':'👁'}}</a></div>
+  @if(reg()){<div class="au-f"><svg class="ic"><use href="#i-lock"/></svg><input [type]="show()?'text':'password'" placeholder="Repite la contraseña" [(ngModel)]="f.pass2"></div>
+   <label class="au-chk"><input type="checkbox" [(ngModel)]="terms"> Acepto las condiciones y la política de privacidad</label>}
+  @if(err()){<div class="au-err">⚠ {{err()}}</div>}
+  <button class="by-pay" (click)="go()">{{reg()?'CREAR CUENTA':'ENTRAR'}}</button>
+  <div class="au-or"><span>o</span></div>
+  <a routerLink="/" class="au-guest">Seguir navegando sin cuenta</a>
+  <small class="au-note">Solo necesitas cuenta para comprar entradas. Puedes recorrer toda la web libremente.</small>
+ </div>
+</div>

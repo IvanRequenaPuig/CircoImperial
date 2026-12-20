@@ -1,0 +1,4 @@
+body{background:radial-gradient(circle at top,#1a2260,#0b1030 60%);min-height:100vh}
+.navbar{background:#780a14;border-bottom:3px solid #f2c14e}
+.card-s{background:#ffffff12;border:1px solid #f2c14e;border-radius:16px;padding:1.2rem;height:100%;transition:.3s}
+.card-s:hover{transform:translateY(-6px);box-shadow:0 0 25px #f2c14e80}

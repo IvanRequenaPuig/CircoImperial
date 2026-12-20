@@ -1,0 +1,36 @@
+<div class="by" style="background-image:linear-gradient(#0a0206d0,#0a0206f2),url(assets/img/bg-principal.jpg)"><div class="by-wrap">
+ <div class="by-head"><h1>COMPRAR ENTRADAS</h1><p>Vive la magia de Circo Imperial en directo</p></div>
+ <div class="by-steps">@for(st of steps;track st;let i=$index){<div class="by-st" [class.on]="stage()>=i+1"><span>{{i+1}}</span>{{st}}</div>@if(i<3){<i class="by-ln" [class.on]="stage()>i+1"></i>}}</div>
+ <div class="by-grid"><div>
+  <section class="by-panel"><h3><b>1</b> Elige tu espectáculo</h3><div class="by-shows">
+   @for(x of s.liveShows();track x.id){<a class="by-show" [class.sel]="x.id==sid()" (click)="pickShow(x.id)"><div class="by-img"><div class="cap">{{x.emoji}} {{x.name}}</div><img [src]="s.poster(x.id)" (error)="hide($event)"></div><div class="by-meta"><b>{{x.name}}</b><small>{{x.audience}}</small></div></a>}</div></section>
+  @if(show()){<section class="by-panel"><h3><b>2</b> Elige tu función</h3><div class="by-fns">
+   @for(f of funcs();track f.id){<a class="by-fn" [class.sel]="f.id==fid()" [class.out]="free(f)==0" (click)="free(f)&&pickFn(f.id)"><small>{{day(f.date,{weekday:'short'})}}</small><strong>{{day(f.date,{day:'numeric'})}}</strong><small>{{day(f.date,{month:'short'})}}</small><em>{{f.time}} h</em><span>{{f.price}} €</span><u>{{free(f)?'Quedan '+free(f):'Agotado'}}</u></a>}
+   @empty{<p>No hay funciones programadas todavía.</p>}</div></section>}
+  @if(fn()){<section class="by-panel"><h3><b>3</b> Elige tus butacas</h3>
+   <svg viewBox="0 0 520 296" class="by-map"><path d="M168 44a92 46 0 0 0 184 0z" fill="url(#stg)" stroke="#f2c14e" stroke-width="2.5"/><text x="260" y="70" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" letter-spacing="1" font-family="Cinzel,serif">ESCENARIO</text>
+    @for(c of all;track c.id){<circle class="seat" [attr.cx]="c.x" [attr.cy]="c.y" r="7" [attr.fill]="fill(c)" [attr.stroke]="sel().includes(c.id)?'#fff':'none'" stroke-width="2.5" (click)="toggle(c.id)"><title>Butaca {{c.id}}</title></circle>}</svg>
+   <div class="by-leg"><span><i style="background:#e11d2a"></i>Premium · {{fn()!.price+s.pr().prem}} €</span><span><i style="background:#f2b01e"></i>Preferente · {{fn()!.price+s.pr().pref}} €</span><span><i style="background:#1c6fe0"></i>General · {{fn()!.price}} €</span><span><i style="background:#2ecc71"></i>Tu selección</span><span><i style="background:#4a4a4a"></i>Ocupada</span></div></section>}
+ </div>
+ <aside class="by-sum"><div class="by-panel"><h3>🎟️ Tu pedido</h3>
+  @if(show(); as sh){<div class="by-poster"><img [src]="s.poster(sh.id)" (error)="hide($event)"></div><h4>{{sh.name}}</h4>}@else{<p>Selecciona un espectáculo para empezar.</p>}
+  @if(fn(); as f){<p class="g">📅 {{day(f.date,{weekday:'long',day:'numeric',month:'long'})}} · {{f.time}} h<br>📍 Recinto Circo Imperial, Valencia</p>}
+  @for(l of lines();track l.id){<div class="by-ln2"><span>Butaca {{l.id}} <small>{{l.zone}}</small></span><b>{{l.price.toFixed(2)}} €</b></div>}
+  @if(sel().length){<div class="by-ln2"><span>Gastos de gestión</span><span>{{fee().toFixed(2)}} €</span></div>
+   @if(pct()){<div class="by-ln2 g"><span>Descuento {{code().toUpperCase()}}</span><span>-{{off().toFixed(2)}} €</span></div>}
+   <div class="by-code"><input placeholder="Código promocional" [(ngModel)]="promo"><button (click)="apply()">Aplicar</button></div><small>{{msg()}}</small>
+   <div class="by-total"><span>TOTAL</span><b>{{total().toFixed(2)}} €</b></div>
+   <button class="by-pay" (click)="open()">{{s.me()?'🔒 PAGAR '+total().toFixed(2)+' €':'Inicia sesión para pagar'}}</button>}
+  @else{<p class="small">Elige tus butacas en el mapa.</p>}
+  <div class="by-safe">🛡️ Compra segura · ⚡ Entrada instantánea</div></div></aside></div></div>
+
+@if(modal()){<div class="by-modal"><div class="by-box">
+ @switch(modal()){
+  @case('pay'){<h3>Pago seguro</h3><p class="small">Pago simulado: no se realizará ningún cargo.</p><input placeholder="Nombre en la tarjeta" [(ngModel)]="card.name"><input placeholder="Número de tarjeta" [(ngModel)]="card.num"><div class="d-flex gap-2"><input placeholder="MM/AA" [(ngModel)]="card.exp"><input placeholder="CVV" [(ngModel)]="card.cvv"></div>
+   <button class="by-pay" (click)="pay()">PAGAR {{total().toFixed(2)}} €</button><a class="by-x" (click)="modal.set('')">Cancelar</a>}
+  @case('proc'){<div class="by-spin"></div><h3>Procesando pago…</h3>}
+  @case('paid'){@if(last(); as t){<div class="by-ok">✓</div><h3>¡Pago realizado!</h3>
+   <div class="by-ticket"><div class="tl"><small>CIRCO IMPERIAL</small><b>{{s.showName(s.func(t.funcId)!.showId)}}</b><span>📅 {{s.func(t.funcId)!.date}} · {{s.func(t.funcId)!.time}} h</span><span>💺 {{t.seats.join(', ')}}</span><code>CI-{{t.id}}-{{t.funcId}}</code></div>
+    <svg viewBox="0 0 21 21" class="tq"><rect width="21" height="21" fill="#fff"/>@for(p of qr('CI'+t.id+t.funcId);track $index){<rect [attr.x]="p[0]" [attr.y]="p[1]" width="1" height="1"/>}<g fill="none" stroke="#000" stroke-width="1"><rect x=".5" y=".5" width="6" height="6"/><rect x="14.5" y=".5" width="6" height="6"/><rect x=".5" y="14.5" width="6" height="6"/></g></svg></div>
+   <a class="by-pay d-block text-center" routerLink="/mis-entradas">VER MIS ENTRADAS</a><a class="by-x" (click)="modal.set('')">Seguir comprando</a>}}
+ }</div></div>}</div>
